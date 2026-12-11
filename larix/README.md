@@ -28,7 +28,7 @@ OCI container for `larix`.
 |Name                              |Version      |Type   |
 |:---                              |:---         |:---   |
 |[Debian](https://docker.io/debian)|`stable-slim`|Image  |
-|[Go](https://go.dev/dl)           |`1.27.3`     |Archive|
+|[Go](https://go.dev/dl)           |`1.27.5`     |Archive|
 
 ### Runtime
 
