@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 1.14.7-3 (2026-12-11)
+
+### Bugs
+
+- Update Go to version 1.27.5
+
 ## 1.14.7-2 (2026-10-22)
 
 ### Bugs
