@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 26.12-1 (2026-12-15)
+
+### Bugs
+
+- Update lightning to version 26.12
+
 ## 26.06.10-1 (2026-11-04)
 
 ### Bugs
