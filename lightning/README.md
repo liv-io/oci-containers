@@ -29,7 +29,7 @@ OCI container for `lightning`.
 |:---                                                     |:---         |:---   |
 |[Debian](https://docker.io/debian)                       |`stable-slim`|Image  |
 |[bitcoin-core](https://bitcoincore.org/bin)              |`32.1`       |Archive|
-|[lightning](https://github.com/ElementsProject/lightning)|`26.12`      |Archive|
+|[lightning](https://github.com/ElementsProject/lightning)|`26.12.1`    |Archive|
 
 ### Runtime
 
