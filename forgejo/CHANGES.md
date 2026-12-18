@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 17.0.4-1 (2026-12-18)
+
+### Bugs
+
+- Update forgejo to version 17.0.4
+
 ## 17.0.3-1 (2026-12-10)
 
 ### Bugs
