@@ -1,6 +1,6 @@
 FROM docker.io/debian:stable-slim AS build
 
-ARG BTCD_VERSION="${BTCD_VERSION:-0.27.0}"
+ARG BTCD_VERSION="${BTCD_VERSION:-0.28.0}"
 
 ENV TZ="UTC"
 RUN ln -snf /usr/share/zoneinfo/${TZ} /etc/localtime && \

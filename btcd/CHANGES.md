@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 0.28.0-1 (2026-12-18)
+
+### Bugs
+
+- Update btcd to version 0.28.0
+
 ## 0.27.0-1 (2026-10-22)
 
 ### Bugs

@@ -28,7 +28,7 @@ OCI container for `btcd`.
 |Name                                             |Version      |Type   |
 |:---                                             |:---         |:---   |
 |[Debian](https://docker.io/debian)               |`stable-slim`|Image  |
-|[btcd](https://github.com/btcsuite/btcd/releases)|`0.27.0`     |Archive|
+|[btcd](https://github.com/btcsuite/btcd/releases)|`0.28.0`     |Archive|
 
 ### Runtime
 
