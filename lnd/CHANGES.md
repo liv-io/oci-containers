@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 0.22.0-beta-1 (2026-12-19)
+
+### Features
+
+- Update lnd to version 0.22.0-beta-1
+
 ## 0.21.8-beta-1 (2026-11-15)
 
 ### Bugs
