@@ -10,6 +10,17 @@ The headers are:
 - enhancements
 - features
 
+## 0.31.0-1 (2026-12-20)
+
+### Features
+
+- Update step-ca to version 0.31.0
+
+### Enhancements
+
+- Update cosign to version 3.1.7
+- Update step-cli to version 0.31.1
+
 ## 0.30.2-6 (2026-10-26)
 
 ### Enhancements

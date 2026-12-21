@@ -28,9 +28,9 @@ OCI container for `step-ca`.
 |Name                                                         |Version      |Type   |
 |:---                                                         |:---         |:---   |
 |[Debian](https://docker.io/debian)                           |`stable-slim`|Image  |
-|[cli](https://github.com/smallstep/cli/releases)             |`0.30.6`     |Archive|
-|[cosign](https://github.com/sigstore/cosign/releases)        |`3.1.3`      |Binary |
-|[step-ca](https://github.com/smallstep/certificates/releases)|`0.30.2`     |Archive|
+|[cli](https://github.com/smallstep/cli/releases)             |`0.31.1`     |Archive|
+|[cosign](https://github.com/sigstore/cosign/releases)        |`3.1.7`      |Binary |
+|[step-ca](https://github.com/smallstep/certificates/releases)|`0.31.0`     |Archive|
 
 ### Runtime
 
