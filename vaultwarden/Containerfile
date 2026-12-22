@@ -1,0 +1,130 @@
+FROM docker.io/debian:stable-slim AS build
+
+ARG RUST_VERSION="${RUST_VERSION:-1.100.1}"
+ARG VAULTWARDEN_VERSION="${VAULTWARDEN_VERSION:-1.38.0}"
+ARG WEB_VAULT_VERSION="${WEB_VAULT_VERSION:-2026.11.5}"
+
+ENV TZ="UTC"
+RUN ln -snf /usr/share/zoneinfo/${TZ} /etc/localtime && \
+    echo ${TZ} > /etc/timezone
+
+RUN apt update && \
+    apt install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        curl \
+        git \
+        gnupg \
+        libsqlite3-dev \
+        libssl-dev \
+        pkg-config \
+        zlib1g-dev
+
+# rust
+
+ENV PATH="${PATH}:/usr/local/share/rust/bin"
+
+RUN install --directory --owner=root --group=root --mode=0755 /usr/local/share/rust && \
+    install --directory --owner=root --group=root --mode=0755 /usr/local/src/rust
+
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://static.rust-lang.org/dist/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz \
+        --output /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://static.rust-lang.org/dist/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.sha256 \
+        --output /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.sha256
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://static.rust-lang.org/dist/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.asc \
+        --output /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.asc
+
+# https://static.rust-lang.org/rust-key.gpg.ascii
+COPY --chown=root:root gpg/rust /root/gpg/rust
+RUN for key in /root/gpg/rust/*; do \
+        gpg --no-default-keyring --keyring /root/rust.gpg --batch --import ${key}; \
+    done
+RUN gpg --no-default-keyring --keyring /root/rust.gpg --fingerprint
+RUN gpg --no-default-keyring --keyring /root/rust.gpg --verify /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.asc /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz
+WORKDIR /usr/local/src/rust
+RUN sha256sum --ignore-missing --check rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz.sha256
+
+RUN tar --extract --gzip --file=/usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu.tar.gz --directory=/usr/local/src/rust
+RUN /usr/local/src/rust/rust-${RUST_VERSION}-x86_64-unknown-linux-gnu/install.sh \
+        --prefix=/usr/local/share/rust \
+        --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu \
+        --disable-ldconfig
+
+# web-vault
+
+RUN install --directory --owner=root --group=root --mode=0755 /usr/local/share/vaultwarden && \
+    install --directory --owner=root --group=root --mode=0755 /usr/local/src/web-vault
+
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://github.com/dani-garcia/bw_web_builds/releases/download/v${WEB_VAULT_VERSION}/bw_web_v${WEB_VAULT_VERSION}.tar.gz \
+        --output /usr/local/src/web-vault/bw_web_v${WEB_VAULT_VERSION}.tar.gz
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://github.com/dani-garcia/bw_web_builds/releases/download/v${WEB_VAULT_VERSION}/sha256sums.txt \
+        --output /usr/local/src/web-vault/sha256sums.txt
+RUN curl --proto '=https' --tlsv1.3 \
+        --location https://github.com/dani-garcia/bw_web_builds/releases/download/v${WEB_VAULT_VERSION}/bw_web_v${WEB_VAULT_VERSION}.tar.gz.asc \
+        --output /usr/local/src/web-vault/bw_web_v${WEB_VAULT_VERSION}.tar.gz.asc
+
+# https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+COPY --chown=root:root gpg/web-vault /root/gpg/web-vault
+RUN for key in /root/gpg/web-vault/*; do \
+        gpg --no-default-keyring --keyring /root/web-vault.gpg --batch --import ${key}; \
+    done
+RUN gpg --no-default-keyring --keyring /root/web-vault.gpg --fingerprint
+RUN gpg --no-default-keyring --keyring /root/web-vault.gpg --verify /usr/local/src/web-vault/bw_web_v${WEB_VAULT_VERSION}.tar.gz.asc /usr/local/src/web-vault/bw_web_v${WEB_VAULT_VERSION}.tar.gz
+WORKDIR /usr/local/src/web-vault
+RUN sha256sum --ignore-missing --check sha256sums.txt
+
+RUN tar --extract --gzip --file=/usr/local/src/web-vault/bw_web_v${WEB_VAULT_VERSION}.tar.gz --directory=/usr/local/share/vaultwarden
+
+# vaultwarden
+
+WORKDIR /usr/local/src
+RUN git clone --depth 1 --branch ${VAULTWARDEN_VERSION} https://github.com/dani-garcia/vaultwarden.git
+
+WORKDIR /usr/local/src/vaultwarden
+RUN cargo build --features sqlite --locked --release
+
+RUN chmod 0755 /usr/local/src/vaultwarden/target/release/vaultwarden
+RUN ln -snf /usr/local/src/vaultwarden/target/release/vaultwarden /usr/local/bin/vaultwarden
+
+#---------------------------------------------------------------------
+
+FROM docker.io/debian:stable-slim AS main
+
+ENV TZ="UTC"
+RUN ln -snf /usr/share/zoneinfo/${TZ} /etc/localtime && \
+    echo ${TZ} > /etc/timezone
+
+RUN apt update && \
+    apt install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        libsqlite3-0 \
+        openssl \
+        procps
+
+# vaultwarden
+
+COPY --from=build --chown=root:root /usr/local/bin/vaultwarden /usr/local/bin/vaultwarden
+COPY --from=build --chown=root:root /usr/local/share/vaultwarden/web-vault /usr/local/share/vaultwarden/web-vault
+
+# user and permissions
+
+RUN groupadd --gid 10000 vaultwarden && \
+    useradd --comment 'vaultwarden' --create-home --gid 10000 --password '!' --shell '/bin/bash' --uid 10000 vaultwarden
+
+RUN install --directory --owner=root --group=root --mode=0755 /var/local/vaultwarden && \
+    install --directory --owner=vaultwarden --group=vaultwarden --mode=0750 /var/local/vaultwarden/data && \
+    install --directory --owner=vaultwarden --group=vaultwarden --mode=0750 /var/local/vaultwarden/db && \
+    install --directory --owner=vaultwarden --group=vaultwarden --mode=0750 /var/local/vaultwarden/tmp
+
+COPY --chown=root:root cmd.sh /
+RUN chmod 0755 /cmd.sh
+
+USER vaultwarden
+
+CMD ["/bin/bash", "/cmd.sh"]

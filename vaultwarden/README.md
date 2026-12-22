@@ -1,0 +1,222 @@
+# vaultwarden
+
+## Index
+
+- [About](#about)
+- [Dependencies](#dependencies)
+  - [Build](#build)
+    - [Resources](#resources)
+  - [Runtime](#runtime)
+    - [Ports](#ports)
+    - [Volumes](#volumes)
+    - [WorkingDir](#workingdir)
+    - [Environment Variables](#environment-variables)
+- [License](#license)
+- [Credits](#credits)
+- [Appendix](#appendix)
+
+## About
+
+OCI container for `vaultwarden`.
+
+## Dependencies
+
+### Build
+
+#### Resources
+
+|Name                                                              |Version      |Type   |
+|:---                                                              |:---         |:---   |
+|[Debian](https://docker.io/debian)                                |`stable-slim`|Image  |
+|[Rust](https://static.rust-lang.org)                              |`1.100.1`    |Archive|
+|[vaultwarden](https://github.com/dani-garcia/vaultwarden.git)     |`main`       |Git    |
+|[web-vault](https://github.com/dani-garcia/bw_web_builds/releases)|`2026.11.5`  |Archive|
+
+### Runtime
+
+#### Ports
+
+|Port  |Protocol|Service|Description|
+|:---  |:---    |:---   |:---       |
+|`8000`|`tcp`   |HTTP   |Web        |
+
+#### Volumes
+
+|Mount Path                   |Type             |Mode|Size   |Description    |
+|:---                         |:---             |:---|:---   |:---           |
+|`/var/local/vaultwarden/data`|`hostPath`, `pvc`|`rw`|`-`    |Data           |
+|`/var/local/vaultwarden/db`  |`hostPath`, `pvc`|`rw`|`-`    |Database       |
+|`/var/local/vaultwarden/tmp` |`emptyDir`       |`rw`|`128Mi`|Temporary files|
+
+#### WorkingDir
+
+|Directory|Description   |
+|:---     |:---          |
+|`/`      |root directory|
+
+#### Environment Variables
+
+`CLIENT_SUPPRESS_ONBOARDING`
+
+    Description: CLIENT_SUPPRESS_ONBOARDING
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
+
+`DATABASE_URL`
+
+    Description: DATABASE_URL
+    Required   : False
+    Value      : Arbitrary
+    Type       : String
+    Default    : "sqlite://var/local/vaultwarden/db/db.sqlite3"
+    Options    :
+      Examples: "sqlite://var/local/vaultwarden/db/db.sqlite3"
+
+`DATA_FOLDER`
+
+    Description: DATA_FOLDER
+    Required   : False
+    Value      : Arbitrary
+    Type       : String
+    Default    : "/var/local/vaultwarden/data"
+    Options    :
+      Examples: "/var/local/vaultwarden/data"
+
+`DISABLE_ADMIN_TOKEN`
+
+    Description: DISABLE_ADMIN_TOKEN
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`DISABLE_ICON_DOWNLOAD`
+
+    Description: DISABLE_ICON_DOWNLOAD
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
+
+`DOMAIN`
+
+    Description: DOMAIN
+    Required   : True
+    Value      : Arbitrary
+    Type       : String
+    Default    : ""
+    Options    :
+      Examples: "https://vault.example.com"
+
+`PASSWORD_HINTS_ALLOWED`
+
+    Description: PASSWORD_HINTS_ALLOWED
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`PASSWORD_ITERATIONS`
+
+    Description: PASSWORD_ITERATIONS
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 900000
+    Options    :
+      Examples: 600000
+
+`ROCKET_ADDRESS`
+
+    Description: ROCKET_ADDRESS
+    Required   : False
+    Value      : Arbitrary
+    Type       : String
+    Default    : "0.0.0.0"
+    Options    :
+      Examples: "127.0.0.1" | "1.2.3.4"
+
+`ROCKET_PORT`
+
+    Description: ROCKET_PORT
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 8000
+    Options    :
+      Examples: 8080
+
+`SHOW_PASSWORD_HINT`
+
+    Description: SHOW_PASSWORD_HINT
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`SIGNUPS_ALLOWED`
+
+    Description: SIGNUPS_ALLOWED
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`SIGNUPS_DOMAINS_WHITELIST`
+
+    Description: SIGNUPS_DOMAINS_WHITELIST (comma-separated list)
+    Required   : True
+    Value      : Arbitrary
+    Type       : String
+    Default    : ""
+    Options    :
+      Examples: "example.com" | "example.com,example.org"
+
+`TMP_FOLDER`
+
+    Description: TMP_FOLDER
+    Required   : False
+    Value      : Arbitrary
+    Type       : String
+    Default    : "/var/local/vaultwarden/tmp"
+    Options    :
+      Examples: "/var/local/vaultwarden/tmp"
+
+`WEB_VAULT_ENABLED`
+
+    Description: WEB_VAULT_ENABLED
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
+
+`WEB_VAULT_FOLDER`
+
+    Description: WEB_VAULT_FOLDER
+    Required   : False
+    Value      : Arbitrary
+    Type       : String
+    Default    : "/usr/local/share/vaultwarden/web-vault"
+    Options    :
+      Examples: "/usr/local/share/vaultwarden/web-vault"
+
+## License
+
+See `LICENSE` file for more information.
+
+## Credits
+
+See `CREDITS.md` file for more information.
+
+## Appendix
+
+- [vaultwarden](https://github.com/usevaultwarden/vaultwarden)
