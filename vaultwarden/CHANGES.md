@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 1.38.0-2 (2026-12-24)
+
+### Enhancements
+
+- Define environment variable `ICON_CACHE_TTL`
+
 ## 1.38.0-1 (2026-12-22)
 
 ### Features

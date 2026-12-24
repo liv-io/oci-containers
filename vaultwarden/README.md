@@ -113,6 +113,16 @@ OCI container for `vaultwarden`.
     Options    :
       Examples: "https://vault.example.com"
 
+`ICON_CACHE_TTL`
+
+    Description: ICON_CACHE_TTL
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 0
+    Options    :
+      Examples: 86400 | 259200 | 2592000
+
 `PASSWORD_HINTS_ALLOWED`
 
     Description: PASSWORD_HINTS_ALLOWED
