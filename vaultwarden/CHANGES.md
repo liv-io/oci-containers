@@ -10,6 +10,20 @@ The headers are:
 - enhancements
 - features
 
+## 1.38.0-3 (2026-12-25)
+
+### Enhancements
+
+- Define environment variable `EMAIL_CHANGE_ALLOWED`
+- Define environment variable `EMERGENCY_ACCESS_ALLOWED`
+- Define environment variable `ICON_CACHE_NEGTTL`
+- Define environment variable `INVITATIONS_ALLOWED`
+- Define environment variable `INVITATION_EXPIRATION_HOURS`
+- Define environment variable `LOGIN_RATELIMIT_MAX_BURST`
+- Define environment variable `LOGIN_RATELIMIT_SECONDS`
+- Define environment variable `UNAUTHENTICATED_RATELIMIT_MAX_BURST`
+- Define environment variable `UNAUTHENTICATED_RATELIMIT_SECONDS`
+
 ## 1.38.0-2 (2026-12-24)
 
 ### Enhancements

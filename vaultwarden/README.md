@@ -113,6 +113,34 @@ OCI container for `vaultwarden`.
     Options    :
       Examples: "https://vault.example.com"
 
+`EMAIL_CHANGE_ALLOWED`
+
+    Description: EMAIL_CHANGE_ALLOWED
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`EMERGENCY_ACCESS_ALLOWED`
+
+    Description: EMERGENCY_ACCESS_ALLOWED
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`ICON_CACHE_NEGTTL`
+
+    Description: ICON_CACHE_NEGTTL
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 0
+    Options    :
+      Examples: 86400 | 259200 | 2592000
+
 `ICON_CACHE_TTL`
 
     Description: ICON_CACHE_TTL
@@ -122,6 +150,45 @@ OCI container for `vaultwarden`.
     Default    : 0
     Options    :
       Examples: 86400 | 259200 | 2592000
+
+`INVITATIONS_ALLOWED`
+
+    Description: INVITATIONS_ALLOWED
+    Required   : True
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
+
+`INVITATION_EXPIRATION_HOURS`
+
+    Description: INVITATION_EXPIRATION_HOURS
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 1
+    Options    :
+      Examples: 6 | 12 | 24
+
+`LOGIN_RATELIMIT_MAX_BURST`
+
+    Description: LOGIN_RATELIMIT_MAX_BURST
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 5
+    Options    :
+      Examples: 10 | 15
+
+`LOGIN_RATELIMIT_SECONDS`
+
+    Description: LOGIN_RATELIMIT_MAX_BURST
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 600
+    Options    :
+      Examples: 60 | 120
 
 `PASSWORD_HINTS_ALLOWED`
 
@@ -183,7 +250,7 @@ OCI container for `vaultwarden`.
 `SIGNUPS_DOMAINS_WHITELIST`
 
     Description: SIGNUPS_DOMAINS_WHITELIST (comma-separated list)
-    Required   : True
+    Required   : false
     Value      : Arbitrary
     Type       : String
     Default    : ""
@@ -199,6 +266,26 @@ OCI container for `vaultwarden`.
     Default    : "/var/local/vaultwarden/tmp"
     Options    :
       Examples: "/var/local/vaultwarden/tmp"
+
+`UNAUTHENTICATED_RATELIMIT_MAX_BURST`
+
+    Description: UNAUTHENTICATED_RATELIMIT_MAX_BURST
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 5
+    Options    :
+      Examples: 10 | 15
+
+`UNAUTHENTICATED_RATELIMIT_SECONDS`
+
+    Description: UNAUTHENTICATED_RATELIMIT_MAX_BURST
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 600
+    Options    :
+      Examples: 60 | 120
 
 `WEB_VAULT_ENABLED`
 
