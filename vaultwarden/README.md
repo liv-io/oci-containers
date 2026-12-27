@@ -56,6 +56,15 @@ OCI container for `vaultwarden`.
 
 #### Environment Variables
 
+`AUTHENTICATOR_DISABLE_TIME_DRIFT`
+
+    Description: AUTHENTICATOR_DISABLE_TIME_DRIFT
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
+
 `CLIENT_SUPPRESS_ONBOARDING`
 
     Description: CLIENT_SUPPRESS_ONBOARDING
@@ -85,6 +94,15 @@ OCI container for `vaultwarden`.
     Options    :
       Examples: "/var/local/vaultwarden/data"
 
+`DISABLE_2FA_REMEMBER`
+
+    Description: DISABLE_2FA_REMEMBER
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
+
 `DISABLE_ADMIN_TOKEN`
 
     Description: DISABLE_ADMIN_TOKEN
@@ -112,6 +130,15 @@ OCI container for `vaultwarden`.
     Default    : ""
     Options    :
       Examples: "https://vault.example.com"
+
+`EMAIL_2FA_ENFORCE_ON_VERIFIED_INVITE`
+
+    Description: EMAIL_2FA_ENFORCE_ON_VERIFIED_INVITE
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : false
+    Options    : true | false
 
 `EMAIL_CHANGE_ALLOWED`
 
@@ -267,6 +294,16 @@ OCI container for `vaultwarden`.
     Options    :
       Examples: "/var/local/vaultwarden/tmp"
 
+`TWO_FACTOR_REMEMBER_DAYS`
+
+    Description: TWO_FACTOR_REMEMBER_DAYS
+    Required   : False
+    Value      : Arbitrary
+    Type       : Integer
+    Default    : 1
+    Options    :
+      Examples: 3 | 7
+
 `UNAUTHENTICATED_RATELIMIT_MAX_BURST`
 
     Description: UNAUTHENTICATED_RATELIMIT_MAX_BURST
@@ -286,6 +323,15 @@ OCI container for `vaultwarden`.
     Default    : 600
     Options    :
       Examples: 60 | 120
+
+`WEBAUTHN_2FA_PREFER_USER_VERIFICATION`
+
+    Description: WEBAUTHN_2FA_PREFER_USER_VERIFICATION
+    Required   : False
+    Value      : Predetermined
+    Type       : Boolean
+    Default    : true
+    Options    : true | false
 
 `WEB_VAULT_ENABLED`
 

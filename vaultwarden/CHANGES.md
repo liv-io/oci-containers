@@ -10,6 +10,16 @@ The headers are:
 - enhancements
 - features
 
+## 1.38.0-4 (2026-12-27)
+
+### Enhancements
+
+- Define environment variable `AUTHENTICATOR_DISABLE_TIME_DRIFT`
+- Define environment variable `DISABLE_2FA_REMEMBER`
+- Define environment variable `EMAIL_2FA_ENFORCE_ON_VERIFIED_INVITE`
+- Define environment variable `TWO_FACTOR_REMEMBER_DAYS`
+- Define environment variable `WEBAUTHN_2FA_PREFER_USER_VERIFICATION`
+
 ## 1.38.0-3 (2026-12-25)
 
 ### Enhancements
