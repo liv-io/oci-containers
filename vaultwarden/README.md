@@ -28,7 +28,7 @@ OCI container for `vaultwarden`.
 |Name                                                              |Version      |Type   |
 |:---                                                              |:---         |:---   |
 |[Debian](https://docker.io/debian)                                |`stable-slim`|Image  |
-|[Rust](https://static.rust-lang.org)                              |`1.100.1`    |Archive|
+|[Rust](https://static.rust-lang.org)                              |`1.101.0`    |Archive|
 |[vaultwarden](https://github.com/dani-garcia/vaultwarden.git)     |`main`       |Git    |
 |[web-vault](https://github.com/dani-garcia/bw_web_builds/releases)|`2026.11.5`  |Archive|
 

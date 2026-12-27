@@ -10,6 +10,12 @@ The headers are:
 - enhancements
 - features
 
+## 1.38.0-5 (2026-12-27)
+
+### Enhancements
+
+- Update Rust to version 1.101.0
+
 ## 1.38.0-4 (2026-12-27)
 
 ### Enhancements
