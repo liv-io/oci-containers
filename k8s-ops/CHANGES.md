@@ -10,6 +10,20 @@ The headers are:
 - enhancements
 - features
 
+## 1.38.0-1 (2026-12-28)
+
+### Enhancements
+
+- Update cosign to version 3.1.7
+- Update crictl to version 1.38.0
+- Update ctr to version 2.4.4
+- Update helm to version 4.3.3
+- Update k0sctl to version 0.35.0
+- Update k0s to version 1.37.4+k0s.0
+- Update kubectl to version 1.38.0
+- Update kubesoloctl to version 1.3.2
+- Update yq to version 4.55.1
+
 ## 1.37.2-1 (2026-11-26)
 
 ### Enhancements
